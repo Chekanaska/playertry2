@@ -183,7 +183,7 @@
 <div class="app">
   <h1>Audio Player Editor</h1>
   <p class="sub">
-    Редактор красивого аудиоплеера для Genially: настрой размер, шрифты, цвета, фон, обложку,
+    Редактор красивого аудиоплеера для Genially: настрой размер окна, размер самой плашки, шрифты, цвета, фон, обложку,
     анимацию проигрывания, плейлист и получи готовый iframe-код.
   </p>
 
@@ -296,14 +296,20 @@
 
           <div class="row">
             <label>
-              Ширина, px
+              Ширина окна, px
               <input id="width" type="number" min="280" max="1000" value="560">
             </label>
             <label>
-              Высота, px
+              Высота окна, px
               <input id="height" type="number" min="260" max="900" value="360">
             </label>
           </div>
+
+          <label>
+            Масштаб плашки плеера <span class="val" id="playerScaleVal">100%</span>
+            <input id="playerScale" type="range" min="60" max="100" value="100">
+            <span class="hint">Это размер самой плашки внутри прозрачного iframe-окна.</span>
+          </label>
 
           <div class="row">
             <label>
@@ -384,7 +390,7 @@ const labels = {
 const ids = [
   "title","source","cover","lang","font","accent","accent2","panel","text",
   "bgMode","bgColor","bgImage","visualizer","visualSize",
-  "width","height","fontSize","coverSize","radius","shadow","opacity"
+  "width","height","playerScale","fontSize","coverSize","radius","shadow","opacity"
 ];
 
 function updateVals() {
@@ -394,6 +400,7 @@ function updateVals() {
   $("shadowVal").textContent = $("shadow").value;
   $("opacityVal").textContent = $("opacity").value + "%";
   $("visualSizeVal").textContent = $("visualSize").value + " px";
+  $("playerScaleVal").textContent = $("playerScale").value + "%";
 }
 
 function cfg() {
@@ -414,6 +421,7 @@ function cfg() {
     visualSize: Number($("visualSize").value) || 44,
     width: Math.max(280, Number($("width").value) || 560),
     height: Math.max(260, Number($("height").value) || 360),
+    playerScale: Number($("playerScale").value) || 100,
     fontSize: Number($("fontSize").value) || 14,
     coverSize: Number($("coverSize").value) || 110,
     radius: Number($("radius").value) || 28,
@@ -501,14 +509,17 @@ html,body{
 body{
   font-family:${c.font};
   font-size:${c.fontSize}px;
+  display:grid;
+  place-items:center;
+  padding:0;
 }
 .player{
   --accent:${c.accent};
   --accent2:${c.accent2};
   --panel:${c.panel};
   --text:${c.text};
-  width:100%;
-  height:100%;
+  width:${c.playerScale}%;
+  height:${c.playerScale}%;
   color:var(--text);
   border-radius:${c.radius}px;
   background:${bg};
